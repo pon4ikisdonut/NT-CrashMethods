@@ -1,0 +1,12 @@
+#include <ntddk.h>
+
+#define KM_BUGCHECK_CODE 0xABCDEF12UL
+#define KM_TAG 0x4B4D5645UL // "KMVE"
+
+NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath) {
+    UNREFERENCED_PARAMETER(DriverObject);
+    UNREFERENCED_PARAMETER(RegistryPath);
+
+    KeBugCheckEx(KM_BUGCHECK_CODE, 0UL, 0UL, 0UL, KM_TAG);
+    return STATUS_SUCCESS; 
+}
